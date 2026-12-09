@@ -1,26 +1,376 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #131312;
+  --surface: #131312;
+  --card: #1a1a18;
+  --card-hover: #222220;
+  --foreground: #ffffff;
+  --muted-foreground: #a3a3a3;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #0f5a45;
+  --cmyk-cyan: #53a4cf;
+  --cmyk-magenta: #da5b9b;
+  --cmyk-yellow: #f3d573;
+  --font-sans-apple: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI",
+    Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans-apple);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans-apple);
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   Scroll-Reveal System ([data-sr-wait] -> [data-sr])
+   ========================================================= */
+@keyframes sr-move {
+  0% {
+    transform: translateY(28px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes sr-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+[data-sr-wait] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+[data-sr] {
+  animation-name: sr-move, sr-fade;
+  animation-duration: 0.7s, 1s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1),
+    cubic-bezier(0.4, 0, 0.2, 1);
+  animation-delay: var(--sr-d, 0s), var(--sr-d, 0s);
+  animation-iteration-count: 1, 1;
+  animation-fill-mode: both, both;
+}
+
+/* =========================================================
+   Heading CMYK Gradient Sweep (.gradient-text-animate)
+   Adapted for dark theme: crisp white resting ink + CMYK sweep
+   ========================================================= */
+@keyframes gradient-text-animate-sweep {
+  0% {
+    background-position: 100% 0px;
+  }
+  100% {
+    background-position: 0px 0px;
+  }
+}
+
+.gradient-text-animate {
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-image: linear-gradient(
+    90deg,
+    #ffffff 0px,
+    #ffffff 33.33%,
+    #53a4cf 40%,
+    #da5b9b 45%,
+    #f3d573 50%,
+    #ffffff 55%,
+    #53a4cf 60%,
+    transparent 66.67%,
+    transparent
+  );
+  background-position: 100% 0px;
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  padding-block: 0.06em 0.16em;
+  line-height: 1.15;
+  overflow: visible;
+}
+
+.gradient-text-animate.gradient-text-animate--play,
+.gradient-text-animate-auto {
+  animation: 5.2s ease-in-out 0.25s 1 normal forwards running
+    gradient-text-animate-sweep;
+}
+
+.gradient-text-animate--packaging-at-rest {
+  background-image: linear-gradient(
+    90deg,
+    #53a4cf 0%,
+    #da5b9b 38%,
+    #f3d573 72%,
+    #53a4cf 100%
+  );
+  background-size: 100% 100%;
+  background-position: 0px 0px;
+}
+
+/* =========================================================
+   Brand Marquee (.brand-marquee-track)
+   ========================================================= */
+@keyframes brand-marquee {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.brand-marquee-track {
+  animation: 42s linear 0s infinite normal none running brand-marquee;
+}
+
+.brand-marquee-edge-fade {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+}
+
+/* =========================================================
+   Hero Sparkle & Subpage Animations
+   ========================================================= */
+@keyframes packaging-headline-star-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.packaging-headline-star-spin {
+  transform-box: fill-box;
+  transform-origin: 50% center;
+  animation: 3s ease-in-out 0s 1 normal forwards running
+    packaging-headline-star-spin;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawLine 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes svgRevealL {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes svgRevealR {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+.animate-svg-reveal-l {
+  animation: svgRevealL 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-svg-reveal-r {
+  animation: svgRevealR 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* /industries SVG ocean waves & line draw */
+@keyframes industries-line-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ocean-wave-1 {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes ocean-wave-2 {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(14px);
+  }
+}
+
+@keyframes ocean-wave-3 {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes ocean-wave-4 {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+.animate-ocean-1 {
+  animation: ocean-wave-1 6s ease-in-out infinite;
+}
+.animate-ocean-2 {
+  animation: ocean-wave-2 7.5s ease-in-out infinite;
+}
+.animate-ocean-3 {
+  animation: ocean-wave-3 8.5s ease-in-out infinite;
+}
+.animate-ocean-4 {
+  animation: ocean-wave-4 5.5s ease-in-out infinite;
+}
+
+/* /sustainability falling leaves & blur text reveal */
+@keyframes leaf-fall-vertical {
+  0% {
+    top: -15%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    top: 115%;
+    opacity: 0;
+  }
+}
+
+@keyframes leaf-fall-sway {
+  0%,
+  100% {
+    transform: translateX(calc(var(--sway-w, 24px) * -1))
+      rotate(calc(var(--base-rot, 0deg) + var(--rot-i, 25deg)));
+  }
+  50% {
+    transform: translateX(var(--sway-w, 24px))
+      rotate(calc(var(--base-rot, 0deg) - var(--rot-i, 25deg)));
+  }
+}
+
+.falling-leaf {
+  position: absolute;
+  pointer-events: none;
+  animation:
+    leaf-fall-vertical var(--fall-dur, 12s) linear var(--fall-delay, 0s)
+      infinite,
+    leaf-fall-sway var(--sway-dur, 4s) ease-in-out var(--fall-delay, 0s)
+      infinite;
+}
+
+@keyframes text-reveal {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+}
+
+.animate-text-reveal {
+  animation: text-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   Accessibility: Reduced Motion
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  [data-sr-wait],
+  [data-sr] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .gradient-text-animate.gradient-text-animate--play,
+  .gradient-text-animate-auto {
+    background-position: 0px 0px;
+    animation: none;
+  }
+  .brand-marquee-track,
+  .packaging-headline-star-spin,
+  .falling-leaf,
+  .animate-ocean-1,
+  .animate-ocean-2,
+  .animate-ocean-3,
+  .animate-ocean-4,
+  .animate-text-reveal {
+    animation: none;
+  }
 }

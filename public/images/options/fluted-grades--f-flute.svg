@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <radialGradient id="bg-f-flute" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#53A4CF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#151513" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="holo-f-flute" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#53A4CF" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#DA5B9B" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#F3D573" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="sheen-f-flute" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="dots-f-flute" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="rgba(255,255,255,0.08)"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#151513"/>
+  <rect width="800" height="600" fill="url(#dots-f-flute)"/>
+  <rect width="800" height="600" fill="url(#bg-f-flute)"/>
+  
+      <rect x="100" y="202" width="580" height="16" rx="4" fill="#2A2A27" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+      <path d="M 110 230 Q 124 220, 138 230 Q 152 240, 166 230 Q 180 220, 194 230 Q 208 240, 222 230 Q 236 220, 250 230 Q 264 240, 278 230 Q 292 220, 306 230 Q 320 240, 334 230 Q 348 220, 362 230 Q 376 240, 390 230 Q 404 220, 418 230 Q 432 240, 446 230 Q 460 220, 474 230 Q 488 240, 502 230 Q 516 220, 530 230 Q 544 240, 558 230 Q 572 220, 586 230 Q 600 240, 614 230 Q 628 220, 642 230 Q 656 240, 670 230" stroke="#53A4CF" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="100" y="242" width="580" height="16" rx="4" fill="#2A2A27" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+      <line x1="705" y1="202" x2="705" y2="258" stroke="#53A4CF" stroke-width="2.5"/>
+      <line x1="695" y1="202" x2="715" y2="202" stroke="#53A4CF" stroke-width="2.5"/>
+      <line x1="695" y1="258" x2="715" y2="258" stroke="#53A4CF" stroke-width="2.5"/>
+      <text x="400" y="315" text-anchor="middle" fill="#53A4CF" font-size="22" font-weight="700" font-family="system-ui, sans-serif">0.8 mm FLUTE PROFILE</text>
+    
+  <text x="40" y="556" fill="rgba(255,255,255,0.45)" font-size="14" font-weight="700" letter-spacing="3" font-family="system-ui, sans-serif">CHOICE PRINTER · FLUTED GRADES</text>
+  <text x="760" y="556" text-anchor="end" fill="rgba(255,255,255,0.75)" font-size="15" font-weight="600" font-family="system-ui, sans-serif">F-Flute</text>
+</svg>

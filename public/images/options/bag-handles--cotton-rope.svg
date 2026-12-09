@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <radialGradient id="bg-cotton-rope" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#53A4CF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#151513" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="holo-cotton-rope" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#53A4CF" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#DA5B9B" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#F3D573" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="sheen-cotton-rope" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="dots-cotton-rope" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="rgba(255,255,255,0.08)"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#151513"/>
+  <rect width="800" height="600" fill="url(#dots-cotton-rope)"/>
+  <rect width="800" height="600" fill="url(#bg-cotton-rope)"/>
+  
+      <rect x="230" y="220" width="340" height="220" rx="16" fill="#1D1D1B" stroke="rgba(255,255,255,0.25)" stroke-width="2.5"/>
+      <path d="M310 220 C310 100, 490 100, 490 220" stroke="#53A4CF" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="10 7"/>
+      <text x="400" y="365" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="18" font-weight="700" letter-spacing="4" font-family="system-ui, sans-serif">CHOICE PRINTER</text>
+    
+  <text x="40" y="556" fill="rgba(255,255,255,0.45)" font-size="14" font-weight="700" letter-spacing="3" font-family="system-ui, sans-serif">CHOICE PRINTER · BAG HANDLES</text>
+  <text x="760" y="556" text-anchor="end" fill="rgba(255,255,255,0.75)" font-size="15" font-weight="600" font-family="system-ui, sans-serif">Cotton Rope</text>
+</svg>

@@ -1,69 +1,604 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  Clock,
+  Globe,
+  Headphones,
+  Layers,
+  Leaf,
+  Palette,
+  Recycle,
+  ShieldCheck,
+  Sparkles,
+  Trees,
+} from "lucide-react";
+import { HalftoneCanvas } from "@/components/HalftoneCanvas";
+import { ProductVisual } from "@/components/ProductVisual";
+import {
+  BRAND,
+  PROCESS_STEPS,
+  PRODUCT_CATEGORIES,
+  TRUSTED_BRANDS,
+} from "@/lib/site-data";
 
-export default function Home() {
+export default function HomePage() {
+  const featuredProducts = PRODUCT_CATEGORIES.slice(0, 6);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div id="top" className="w-full overflow-x-hidden">
+      {/* =======================================================
+          SECTION 0: HERO
+          ======================================================= */}
+      <section className="relative flex min-h-[min(640px,calc(100vh-72px))] items-center justify-center bg-[#131312] overflow-hidden px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="absolute inset-0">
+          <HalftoneCanvas />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-5xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#161615]/90 px-4 py-1.5 text-xs font-medium text-neutral-200 backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-[#0F5A45]" />
+            {BRAND.tagline}
+          </div>
+
+          <h1 className="mt-7 text-5xl sm:text-7xl lg:text-[84px] font-bold tracking-[-0.03em] leading-[1.03] text-white">
+            Your Best Solution for Custom{" "}
+            <span className="relative inline-flex items-center">
+              <span className="gradient-text-animate gradient-text-animate--packaging-at-rest">
+                Packaging
+              </span>
+              <svg
+                viewBox="0 0 36 36"
+                className="packaging-headline-star-spin ml-1.5 -mt-6 h-7 w-7 sm:h-9 sm:w-9 text-[#DA5B9B] shrink-0"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M18 0 L21.5 14.5 L36 18 L21.5 21.5 L18 36 L14.5 21.5 L0 18 L14.5 14.5 Z" />
+              </svg>
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-neutral-400 leading-relaxed">
+            {BRAND.name} engineers FSC®-certified folding cartons, luxury rigid
+            boxes, textile sleeves, pharmaceutical cartons, and commercial offset
+            print for leading brands.
           </p>
+
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/quote"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black transition-all duration-200 hover:bg-neutral-200 hover:scale-[1.02]"
+            >
+              Get Instant Quote <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/products"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/20 bg-[#141413] px-8 py-4 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/10"
+            >
+              Explore Products
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* =======================================================
+          SECTION 1: TRUSTED BY LEADING BRANDS
+          ======================================================= */}
+      <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl text-center">
+          <h2 className="gradient-text-animate text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
+            Trusted by Leading Brands
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">
+            Supplying retail-ready packaging and print collateral to high-street
+            retailers, textile exporters, and luxury labels worldwide.
+          </p>
+
+          {/* Continuous Brand Marquee */}
+          <div className="mt-12 rounded-3xl border border-white/10 bg-[#181816] py-8 px-4 overflow-hidden">
+            <div className="brand-marquee-edge-fade overflow-hidden">
+              <div className="brand-marquee-track flex w-max items-center gap-12 hover:[animation-play-state:paused]">
+                {[...TRUSTED_BRANDS, ...TRUSTED_BRANDS].map((brand, idx) => (
+                  <span
+                    key={`${brand}-${idx}`}
+                    className="text-lg sm:text-xl font-semibold tracking-tight text-neutral-300/80 hover:text-white transition-colors whitespace-nowrap select-none"
+                  >
+                    {brand}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p className="mt-6 text-xs font-medium uppercase tracking-widest text-neutral-500">
+              Trusted across UK, European &amp; North American retail supply chains
+            </p>
+          </div>
+
+          {/* 3 Value Pillars */}
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 text-left">
+            {[
+              {
+                icon: Globe,
+                title: "International Reach",
+                desc: "Seamless export logistics serving retail and manufacturing partners across the UK, EU, and USA.",
+                delay: "0ms",
+              },
+              {
+                icon: Award,
+                title: "Certified Excellence",
+                desc: "ISO 9001 quality management, FSC chain-of-custody, and Sedex ethical manufacturing compliance.",
+                delay: "120ms",
+              },
+              {
+                icon: Headphones,
+                title: "Dedicated Support",
+                desc: "From CAD structural dielines to press-pass color checks, one dedicated team guides every run.",
+                delay: "240ms",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                data-sr-wait=""
+                style={{ "--sr-d": item.delay } as React.CSSProperties}
+                className="rounded-2xl border border-white/10 bg-[#161615] p-7 transition-colors hover:border-white/20"
+              >
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-black">
+                  <item.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-5 text-lg font-semibold text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* =======================================================
+          SECTION 2: OUR PRODUCT RANGE (3x2 GRID)
+          ======================================================= */}
+      <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center">
+            <h2 className="gradient-text-animate text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
+              Our Product Range
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">
+              Comprehensive structural packaging and commercial print categories
+              crafted in-house by {BRAND.name}.
+            </p>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {featuredProducts.map((product, idx) => (
+              <Link
+                key={product.slug}
+                href={`/products/${product.slug}`}
+                data-sr-wait=""
+                style={{ "--sr-d": `${(idx % 3) * 100}ms` } as React.CSSProperties}
+                className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#151514] transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-[#1A1A18]"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#10100F]">
+                  <ProductVisual
+                    slug={product.slug}
+                    title={product.title}
+                    image={product.image}
+                    accentColor={product.accentColor}
+                    className="transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-7">
+                  <div>
+                    <h3 className="text-xl font-semibold text-white">
+                      {product.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-neutral-400">
+                      {product.shortDesc}
+                    </p>
+                  </div>
+                  <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white group-hover:text-[#53A4CF] transition-colors">
+                    Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black hover:bg-neutral-200 transition-colors"
+            >
+              View All 8 Categories <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* =======================================================
+          SECTION 3: WHY CHOOSE CHOICE PRINTER
+          ======================================================= */}
+      <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center">
+            <h2 className="gradient-text-animate text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
+              Three decades of excellence in packaging and printing
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">
+              Built on precision offset machinery, disciplined quality control,
+              and reliable turnaround times.
+            </p>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: ShieldCheck,
+                title: "Precision Quality",
+                desc: "Spectrophotometer color control and multi-stage QC checks across every batch.",
+                delay: "0ms",
+              },
+              {
+                icon: Clock,
+                title: "Fast Turnaround",
+                desc: "Streamlined prepress-to-finishing lines keep tight retail launch schedules on track.",
+                delay: "100ms",
+              },
+              {
+                icon: Palette,
+                title: "Custom Design",
+                desc: "In-house CAD structural engineering, dieline prototyping, and tactile finish pairing.",
+                delay: "200ms",
+              },
+              {
+                icon: Leaf,
+                title: "Eco Conscious",
+                desc: "FSC-certified boards, soy-based inks, and plastic-free aqueous coatings.",
+                delay: "300ms",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                data-sr-wait=""
+                style={{ "--sr-d": item.delay } as React.CSSProperties}
+                className="rounded-2xl border border-white/10 bg-[#171715] p-7"
+              >
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white text-black">
+                  <item.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-5 text-lg font-semibold text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =======================================================
+          SECTION 4: 360° PACKAGING SOLUTIONS
+          ======================================================= */}
+      <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div data-sr-wait="" className="text-center">
+            <h2 className="text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em] text-white">
+              360° Packaging Solutions
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">
+              End-to-end execution under one roof—from initial CAD concept to
+              global export delivery.
+            </p>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {[
+              {
+                title: "Design & Prototyping",
+                delay: "0ms",
+                bullets: [
+                  "Custom CAD structural engineering & dielines",
+                  "3D digital mockups & physical white samples",
+                  "Prepress color separation & Pantone matching",
+                ],
+              },
+              {
+                title: "Production & Finishing",
+                delay: "120ms",
+                bullets: [
+                  "Multi-color sheetfed offset & flexo printing",
+                  "Hot foil stamping, embossing & Spot UV",
+                  "Automated die-cutting, window patching & gluing",
+                ],
+              },
+              {
+                title: "Logistics & Fulfillment",
+                delay: "240ms",
+                bullets: [
+                  "Export-grade moisture-sealed palletization",
+                  "Consolidated sea & air freight coordination",
+                  "Scheduled call-off stock & warehousing support",
+                ],
+              },
+            ].map((card) => (
+              <div
+                key={card.title}
+                data-sr-wait=""
+                style={{ "--sr-d": card.delay } as React.CSSProperties}
+                className="rounded-3xl border border-white/10 bg-white/[0.05] backdrop-blur-sm p-8 transition-colors hover:border-white/20"
+              >
+                <h3 className="text-2xl font-semibold text-white">
+                  {card.title}
+                </h3>
+                <ul className="mt-6 space-y-3.5">
+                  {card.bullets.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="flex items-start gap-3 text-sm text-neutral-300"
+                    >
+                      <ArrowRight className="h-4 w-4 text-[#53A4CF] shrink-0 mt-0.5" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =======================================================
+          SECTION 5: PREMIUM MATERIALS & FINISHES
+          ======================================================= */}
+      <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center">
+            <h2 className="gradient-text-animate text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
+              Premium Materials &amp; Finishes
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">
+              Explore our curated library of substrates, tactile coatings, and
+              sustainable material choices.
+            </p>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {[
+              {
+                icon: Layers,
+                title: "Paperboard Materials",
+                desc: "300–450gsm SBS Ivory, Duplex Greyback, Kraft, E-Flute corrugated, and 1500gsm rigid Kappa boards.",
+                href: "/options?category=Paperboard+type",
+                delay: "0ms",
+              },
+              {
+                icon: Sparkles,
+                title: "Premium Finishes",
+                desc: "Soft-touch matte lamination, raised Spot UV, metallic hot foil stamping, and blind embossing.",
+                href: "/options?category=Coating+%26+Finishes",
+                delay: "120ms",
+              },
+              {
+                icon: Recycle,
+                title: "Sustainable Options",
+                desc: "FSC-certified virgin pulp, 100% recycled fiber, soy-based inks, and plastic-free barriers.",
+                href: "/sustainability",
+                delay: "240ms",
+              },
+            ].map((card) => (
+              <Link
+                key={card.title}
+                href={card.href}
+                data-sr-wait=""
+                style={{ "--sr-d": card.delay } as React.CSSProperties}
+                className="group rounded-3xl border border-white/10 bg-[#181816] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-white/25"
+              >
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white text-black">
+                  <card.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-6 text-xl font-semibold text-white">
+                  {card.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-neutral-400">
+                  {card.desc}
+                </p>
+                <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white group-hover:text-[#53A4CF] transition-colors">
+                  Explore Options <ArrowRight className="h-4 w-4" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =======================================================
+          SECTION 6: BUILDING A GREENER FUTURE
+          ======================================================= */}
+      <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#0F5A45]/60 bg-[#0F5A45]/20 px-4 py-1.5 text-xs font-semibold text-emerald-300">
+              <Trees className="h-3.5 w-3.5" />
+              Committed to Sustainability
+            </span>
+            <h2 className="gradient-text-animate mt-5 text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
+              Building a Greener Future
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">
+              Responsible forestry, low-VOC vegetable inks, and recyclable
+              structural engineering built into every Choice Printer production
+              run.
+            </p>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
+            {/* Left Eco Showcase Card */}
+            <div
+              data-sr-wait=""
+              className="lg:col-span-6 relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 bg-[#141413]"
+            >
+              <ProductVisual
+                slug="eco-friendly-packaging"
+                title="Eco-Friendly Packaging"
+                accentColor="#0f5a45"
+              />
+              <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/10 bg-black/75 backdrop-blur-md p-4 flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                    100% Repulpable
+                  </p>
+                  <p className="text-sm font-medium text-white">
+                    Plastic-Free Structural Inserts &amp; FSC Paperboard
+                  </p>
+                </div>
+                <Leaf className="h-6 w-6 text-emerald-400 shrink-0" />
+              </div>
+            </div>
+
+            {/* Right 3 Pillars */}
+            <div
+              data-sr-wait=""
+              style={{ "--sr-d": "120ms" } as React.CSSProperties}
+              className="lg:col-span-6 space-y-6"
+            >
+              {[
+                {
+                  title: "FSC Certified",
+                  desc: "Traceable fiber sourced from responsibly managed forests with full chain-of-custody documentation.",
+                },
+                {
+                  title: "Recycled Materials",
+                  desc: "High-strength post-consumer recycled kraft and greyboard options that reduce virgin pulp demand.",
+                },
+                {
+                  title: "Carbon Neutral Goal",
+                  desc: "Energy-efficient press scheduling, soy-based inks, and local waste-paper recovery programs.",
+                },
+              ].map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#151514] p-6"
+                >
+                  <CheckCircle2 className="h-6 w-6 text-emerald-400 shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="text-lg font-semibold text-white">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">
+                      {pillar.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+
+              <Link
+                href="/sustainability"
+                className="inline-flex items-center gap-2 pt-2 text-sm font-semibold text-white hover:text-emerald-400 transition-colors"
+              >
+                Learn more about our sustainability efforts{" "}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =======================================================
+          SECTION 7: OUR PROCESS (5 STEPS)
+          ======================================================= */}
+      <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center">
+            <h2 className="gradient-text-animate text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
+              Our Process
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">
+              A transparent 5-step workflow engineered to take your packaging
+              from brief to global delivery.
+            </p>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {PROCESS_STEPS.map((step, idx) => (
+              <div
+                key={step.num}
+                data-sr-wait=""
+                style={{ "--sr-d": `${idx * 80}ms` } as React.CSSProperties}
+                className="rounded-2xl border border-white/10 bg-[#181816] p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-3xl font-bold tracking-tight text-white/25">
+                    {step.num}
+                  </span>
+                  <h3 className="mt-4 text-lg font-semibold text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+                    {step.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              href="/process"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#53A4CF] transition-colors"
+            >
+              View detailed process <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* =======================================================
+          SECTION 8: BOTTOM CONVERSION CTA
+          ======================================================= */}
+      <section className="relative bg-[#131312] py-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        {/* Dual subtle radial spotlights */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(72.35% 197.74% at 70% 50%, rgba(255,255,255,0.07) 0%, transparent 50%), radial-gradient(72.35% 197.74% at 30% 50%, rgba(255,255,255,0.07) 0%, transparent 50%)",
+          }}
+        />
+
+        <div
+          data-sr-wait=""
+          className="relative z-10 mx-auto max-w-3xl text-center"
+        >
+          <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.025em] text-white">
+            Ready to Create Premium Packaging?
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-base text-neutral-400">
+            Partner with {BRAND.name} for custom dielines, transparent quotes,
+            and export-grade printing.
+          </p>
+
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/quote"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black hover:bg-neutral-200 transition-colors"
+            >
+              Get Instant Quote <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-white/25 bg-transparent px-8 py-4 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+            >
+              Schedule Consultation
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
