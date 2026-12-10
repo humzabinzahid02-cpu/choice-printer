@@ -52,7 +52,7 @@ export default function SustainabilityPage() {
           <span className="inline-flex items-center gap-2 rounded-full border border-[#0F5A45]/60 bg-[#0F5A45]/20 px-4 py-1.5 text-xs font-semibold text-emerald-300">
             Environmental Responsibility
           </span>
-          <h1 className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white">
+          <h1 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white">
             Sustainable Packaging for a Better Future
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-neutral-400">

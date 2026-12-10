@@ -10,12 +10,12 @@ export function ClientCarousel({ compact = false }: ClientCarouselProps) {
 
   return (
     <div className="brand-marquee-edge-fade overflow-hidden w-full">
-      <div className="brand-marquee-track flex w-max items-center gap-6 hover:[animation-play-state:paused]">
+      <div className="brand-marquee-track flex w-max items-center gap-4 sm:gap-6 hover:[animation-play-state:paused]">
         {items.map((client, idx) => (
           <div
             key={`${client.name}-${idx}`}
-            className={`flex shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white px-6 py-4 shadow-sm transition-transform duration-200 hover:scale-[1.03] ${
-              compact ? "h-18 w-40" : "h-24 w-52 sm:w-56"
+            className={`flex shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white px-4 py-3 sm:px-6 sm:py-4 shadow-sm transition-transform duration-200 hover:scale-[1.03] ${
+              compact ? "h-14 w-36 sm:h-18 sm:w-40" : "h-16 w-40 sm:h-24 sm:w-56"
             }`}
             title={client.name}
           >

@@ -17,7 +17,7 @@ export default function ProductsPage() {
           <span className="inline-flex items-center rounded-full border border-white/15 bg-[#1A1A18] px-4 py-1.5 text-xs font-semibold text-neutral-200">
             Complete Product Catalog
           </span>
-          <h1 className="gradient-text-animate gradient-text-animate-auto mt-6 text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
+          <h1 className="gradient-text-animate gradient-text-animate-auto mt-6 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
             Explore Our Packaging Solutions
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-neutral-400">

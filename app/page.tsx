@@ -45,7 +45,7 @@ export default function HomePage() {
             {BRAND.tagline}
           </div>
 
-          <h1 className="mt-7 text-5xl sm:text-7xl lg:text-[84px] font-bold tracking-[-0.03em] leading-[1.03] text-white">
+          <h1 className="mt-7 text-4xl sm:text-6xl lg:text-[84px] font-bold tracking-[-0.03em] leading-[1.05] text-white">
             Your Best Solution for Custom{" "}
             <span className="relative inline-flex items-center">
               <span className="gradient-text-animate gradient-text-animate--packaging-at-rest">
@@ -53,7 +53,7 @@ export default function HomePage() {
               </span>
               <svg
                 viewBox="0 0 36 36"
-                className="packaging-headline-star-spin ml-1.5 -mt-6 h-7 w-7 sm:h-9 sm:w-9 text-[#DA5B9B] shrink-0"
+                className="packaging-headline-star-spin ml-1.5 -mt-4 sm:-mt-6 h-5 w-5 sm:h-9 sm:w-9 text-[#DA5B9B] shrink-0"
                 fill="currentColor"
                 aria-hidden="true"
               >
@@ -90,7 +90,7 @@ export default function HomePage() {
           ======================================================= */}
       <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl text-center">
-          <h2 className="gradient-text-animate text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
+          <h2 className="gradient-text-animate text-3xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
             Trusted by Leading Brands
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">

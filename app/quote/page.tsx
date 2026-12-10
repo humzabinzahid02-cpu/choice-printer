@@ -51,7 +51,7 @@ export default function QuotePage() {
     <div className="w-full overflow-x-hidden bg-[#131312]">
       {/* Hero (py-20) */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="gradient-text-animate gradient-text-animate-auto text-5xl sm:text-6xl font-bold tracking-tight">
+        <h1 className="gradient-text-animate gradient-text-animate-auto text-4xl sm:text-6xl font-bold tracking-tight">
           Get Instant Quote
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">

@@ -50,7 +50,7 @@ export default function AboutPage() {
         ))}
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <h1 className="gradient-text-animate gradient-text-animate-auto text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
+          <h1 className="gradient-text-animate gradient-text-animate-auto text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
             About {BRAND.name}
           </h1>
           <p className="mt-6 text-lg text-neutral-300 leading-relaxed">
@@ -134,10 +134,10 @@ export default function AboutPage() {
             Our Mission &amp; Vision
           </h2>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12">
             <div
               data-sr-wait=""
-              className="rounded-3xl border border-white/10 bg-[#1A1A18] p-12 space-y-5"
+              className="rounded-3xl border border-white/10 bg-[#1A1A18] p-7 sm:p-12 space-y-5"
             >
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-black">
                 <Compass className="h-6 w-6" />
@@ -151,7 +151,7 @@ export default function AboutPage() {
             <div
               data-sr-wait=""
               style={{ "--sr-d": "120ms" } as React.CSSProperties}
-              className="rounded-3xl border border-white/10 bg-[#1A1A18] p-12 space-y-5"
+              className="rounded-3xl border border-white/10 bg-[#1A1A18] p-7 sm:p-12 space-y-5"
             >
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-black">
                 <Eye className="h-6 w-6" />

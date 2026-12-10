@@ -83,7 +83,7 @@ export default function ServicesPage() {
           <span className="inline-flex items-center rounded-full border border-white/15 bg-[#1A1A18] px-4 py-1.5 text-xs font-semibold text-neutral-200">
             End-to-End Solutions
           </span>
-          <h1 className="gradient-text-animate gradient-text-animate-auto mt-6 text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
+          <h1 className="gradient-text-animate gradient-text-animate-auto mt-6 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
             360° Packaging Services
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-neutral-400">
@@ -108,7 +108,7 @@ export default function ServicesPage() {
               key={svc.title}
               data-sr-wait=""
               style={{ "--sr-d": `${(idx % 3) * 100}ms` } as React.CSSProperties}
-              className="rounded-3xl border border-white/10 bg-[#1A1A18] p-10 space-y-5"
+              className="rounded-3xl border border-white/10 bg-[#1A1A18] p-7 sm:p-10 space-y-5"
             >
               <div className="inline-flex size-20 items-center justify-center rounded-2xl bg-white text-black">
                 <svc.icon className="h-9 w-9" />

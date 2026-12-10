@@ -65,7 +65,7 @@ export default function ProcessPage() {
         </svg>
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <h1 className="gradient-text-animate gradient-text-animate-auto text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
+          <h1 className="gradient-text-animate gradient-text-animate-auto text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
             Our Process
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-neutral-400">

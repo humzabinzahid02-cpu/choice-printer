@@ -146,8 +146,8 @@ export function Navbar() {
       className="fixed inset-x-0 top-0 z-[120] w-full pointer-events-none"
       onMouseLeave={() => setOpenMenu(null)}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-5 pb-3">
-        <div className="relative flex h-16 items-center justify-between">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-3 pb-2 sm:pt-5 sm:pb-3">
+        <div className="relative flex h-14 sm:h-16 items-center justify-between">
           {/* Left Zone: Monogram-Only Logo (progressively shrinks & fades as you scroll) */}
           <Link
             href="/"
@@ -160,7 +160,12 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             aria-label="Choice Printers Home"
           >
-            <ChoiceLogo size="lg" monogramOnly />
+            <span className="sm:hidden">
+              <ChoiceLogo size="md" monogramOnly />
+            </span>
+            <span className="hidden sm:inline-flex">
+              <ChoiceLogo size="lg" monogramOnly />
+            </span>
           </Link>
 
           {/* Center Zone: Floating Glossy Liquid-Glass Pill */}
@@ -325,7 +330,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="pointer-events-auto lg:hidden mx-4 mt-1 rounded-3xl glass-surface px-4 py-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div className="pointer-events-auto lg:hidden mx-3 sm:mx-4 mt-1 rounded-3xl border border-white/15 bg-[#161615]/95 backdrop-blur-2xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] px-5 py-5 space-y-4 max-h-[82vh] overflow-y-auto">
           <div className="space-y-1">
             <p className="px-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
               Company
