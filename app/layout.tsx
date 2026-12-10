@@ -9,6 +9,10 @@ export const metadata: Metadata = {
   title: "Choice Printers | Transforming Thoughts Into Tangible Prints",
   description:
     "Choice Printers is an FSC® and OEKO-TEX® Standard 100 certified printing and packaging house specializing in textile, garment, and pharmaceutical packaging.",
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
 };
 
 export default function RootLayout({

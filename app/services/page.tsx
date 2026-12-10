@@ -8,11 +8,11 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { BottomCta } from "@/components/BottomCta";
+import { ClientCarousel } from "@/components/ClientCarousel";
 import {
   BRAND,
   SERVICES_FEATURES,
   SERVICES_PRODUCTS_LIST,
-  TRUSTED_BRANDS,
 } from "@/lib/site-data";
 
 const HERO_ICONS = [
@@ -94,18 +94,9 @@ export default function ServicesPage() {
       </section>
 
       {/* Brand Marquee */}
-      <section className="h-[130px] flex items-center bg-[#131312] overflow-hidden">
-        <div className="mx-auto max-w-7xl w-full brand-marquee-edge-fade overflow-hidden">
-          <div className="brand-marquee-track flex w-max items-center gap-14 hover:[animation-play-state:paused]">
-            {[...TRUSTED_BRANDS, ...TRUSTED_BRANDS].map((b, i) => (
-              <span
-                key={`${b}-${i}`}
-                className="text-lg font-semibold text-neutral-400 whitespace-nowrap"
-              >
-                {b}
-              </span>
-            ))}
-          </div>
+      <section className="py-10 bg-[#131312] overflow-hidden">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ClientCarousel compact />
         </div>
       </section>
 

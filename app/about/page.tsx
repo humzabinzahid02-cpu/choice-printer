@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Compass, Eye, Layers, Palette, ShieldCheck } from "lucide-react";
 import { BottomCta } from "@/components/BottomCta";
+import { ClientCarousel } from "@/components/ClientCarousel";
 import {
   BRAND,
   CEO_MESSAGE,
   EXECUTIVE_SUMMARY,
   MISSION_VISION_VALUES,
-  TRUSTED_BRANDS,
 } from "@/lib/site-data";
 
 const FLOATING_THUMBS = [
@@ -246,7 +246,7 @@ export default function AboutPage() {
           <div className="relative h-[500px] rounded-3xl overflow-hidden border border-white/10 bg-[#1A1A18] flex items-end">
             <Image
               src="/images/luxury.jpg"
-              alt="22,500 sq ft Production Facility"
+              alt="Choice Printers Faisalabad Production Facility"
               fill
               sizes="1152px"
               className="object-cover opacity-70"
@@ -254,11 +254,12 @@ export default function AboutPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#131312] via-transparent to-transparent" />
             <div className="relative z-10 p-8 sm:p-12">
               <h3 className="text-3xl font-bold text-white">
-                22,500 sq ft Production Facility
+                Integrated Production Facility
               </h3>
               <p className="mt-2 text-sm text-neutral-300 max-w-xl">
-                Climate-controlled prepress, multi-color offset printing,
-                lamination, die-cutting, and export palletization in Faisalabad.
+                Amsky CTP prepress, Heidelberg Speedmaster, Roland Favorit,
+                Solna 125, GTO, Flexo label lines, and automated finishing in
+                Faisalabad.
               </p>
             </div>
           </div>
@@ -331,19 +332,10 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <h3 className="mt-16 text-xl font-semibold text-white text-center">
-            And Many More Industry Leaders
+          <h3 className="mt-16 text-xl font-semibold text-white text-center mb-8">
+            Our Clients We Work With
           </h3>
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-            {TRUSTED_BRANDS.map((brand) => (
-              <div
-                key={brand}
-                className="min-h-[88px] rounded-2xl border border-white/10 bg-[#1A1A18] p-6 flex items-center justify-center text-center text-sm font-semibold text-neutral-200"
-              >
-                {brand}
-              </div>
-            ))}
-          </div>
+          <ClientCarousel />
         </div>
       </section>
 

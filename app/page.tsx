@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -16,11 +17,13 @@ import {
 } from "lucide-react";
 import { HalftoneCanvas } from "@/components/HalftoneCanvas";
 import { ProductVisual } from "@/components/ProductVisual";
+import { ClientCarousel } from "@/components/ClientCarousel";
 import {
   BRAND,
+  CERTIFICATIONS,
+  FBR_REGISTRATION,
   PROCESS_STEPS,
   PRODUCT_CATEGORIES,
-  TRUSTED_BRANDS,
 } from "@/lib/site-data";
 
 export default function HomePage() {
@@ -95,22 +98,11 @@ export default function HomePage() {
             retailers, textile exporters, and luxury labels worldwide.
           </p>
 
-          {/* Continuous Brand Marquee */}
+          {/* Continuous Client Logo Carousel */}
           <div className="mt-12 rounded-3xl border border-white/10 bg-[#181816] py-8 px-4 overflow-hidden">
-            <div className="brand-marquee-edge-fade overflow-hidden">
-              <div className="brand-marquee-track flex w-max items-center gap-12 hover:[animation-play-state:paused]">
-                {[...TRUSTED_BRANDS, ...TRUSTED_BRANDS].map((brand, idx) => (
-                  <span
-                    key={`${brand}-${idx}`}
-                    className="text-lg sm:text-xl font-semibold tracking-tight text-neutral-300/80 hover:text-white transition-colors whitespace-nowrap select-none"
-                  >
-                    {brand}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <ClientCarousel />
             <p className="mt-6 text-xs font-medium uppercase tracking-widest text-neutral-500">
-              Trusted across UK, European &amp; North American retail supply chains
+              Serving Leading Textile, Pharmaceutical &amp; Consumer Brands
             </p>
           </div>
 
@@ -119,14 +111,14 @@ export default function HomePage() {
             {[
               {
                 icon: Globe,
-                title: "International Reach",
-                desc: "Seamless export logistics serving retail and manufacturing partners across the UK, EU, and USA.",
+                title: "Textile & Pharma Specialization",
+                desc: "Dedicated packaging lines for home textiles, garment trims, and pharmaceutical unit/master cartons & leaflets.",
                 delay: "0ms",
               },
               {
                 icon: Award,
-                title: "Certified Excellence",
-                desc: "ISO 9001 quality management, FSC chain-of-custody, and Sedex ethical manufacturing compliance.",
+                title: "Certified Authority",
+                desc: "FSC® Chain-of-Custody (SGSHK-COC-430102), OEKO-TEX® Standard 100, and FBR registered since 2001.",
                 delay: "120ms",
               },
               {
@@ -502,6 +494,73 @@ export default function HomePage() {
               >
                 Learn more about our sustainability efforts{" "}
                 <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Proof of Authority — Cropped Official Certificates */}
+          <div className="mt-16 rounded-3xl border border-white/10 bg-[#161615] p-8 sm:p-10">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#53A4CF]">
+                  Proof of Authority
+                </p>
+                <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-white">
+                  Verified Certifications &amp; Registration
+                </h3>
+              </div>
+              <Link
+                href="/legal-and-certifications"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#53A4CF] transition-colors"
+              >
+                View full credentials <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {CERTIFICATIONS.map((cert) => (
+                <Link
+                  key={cert.code}
+                  href="/legal-and-certifications"
+                  className="group rounded-2xl border border-white/10 bg-[#1A1A18] p-5 transition-colors hover:border-white/25 flex flex-col justify-between gap-4"
+                >
+                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-white p-2">
+                    <Image
+                      src={cert.image}
+                      alt={cert.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 340px"
+                      className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-[#53A4CF]">{cert.code}</p>
+                    <p className="mt-1 text-base font-bold text-white">{cert.name}</p>
+                  </div>
+                </Link>
+              ))}
+
+              <Link
+                href="/legal-and-certifications"
+                className="group rounded-2xl border border-white/10 bg-[#1A1A18] p-5 transition-colors hover:border-white/25 flex flex-col justify-between gap-4"
+              >
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-white p-2 flex items-center justify-center">
+                  <Image
+                    src={FBR_REGISTRATION.image}
+                    alt="FBR Tax Registration Certificate — Choice Printers"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 340px"
+                    className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-[#F3D573]">
+                    Reg. {FBR_REGISTRATION.registrationNo}
+                  </p>
+                  <p className="mt-1 text-base font-bold text-white">
+                    FBR Active Taxpayer &amp; Sales Tax
+                  </p>
+                </div>
               </Link>
             </div>
           </div>

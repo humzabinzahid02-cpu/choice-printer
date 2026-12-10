@@ -142,10 +142,10 @@ export default function IndustriesPage() {
           {/* Export Metrics Strip */}
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
             {[
-              { val: "28+ Yrs", label: "Print Heritage" },
-              { val: "40+ Markets", label: "UK · EU · USA" },
-              { val: "ISO 9001", label: "Quality Control" },
-              { val: "FSC", label: "Certified Boards" },
+              { val: "15+ Yrs", label: "Packaging Experience" },
+              { val: "12", label: "Core Presses & Lines" },
+              { val: "OEKO-TEX®", label: "Standard 100 Certified" },
+              { val: "FSC®", label: "Chain-of-Custody" },
             ].map((m) => (
               <div
                 key={m.label}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   Award,
   CheckCircle2,
@@ -11,7 +12,7 @@ import {
   Trees,
 } from "lucide-react";
 import { BottomCta } from "@/components/BottomCta";
-import { BRAND } from "@/lib/site-data";
+import { BRAND, CERTIFICATIONS } from "@/lib/site-data";
 
 const LEAVES = [
   { left: "8%", size: 22, fallDur: "11s", swayDur: "3.8s", delay: "0s", swayW: "22px", baseRot: "15deg", rotI: "25deg" },
@@ -119,49 +120,41 @@ export default function SustainabilityPage() {
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Trees,
-                title: "FSC Certified",
-                desc: "Chain-of-custody certified paperboard sourced from responsibly managed forests.",
-                bullets: ["Traceable fiber origin", "Supports forest conservation", "Retailer-approved labeling"],
-              },
-              {
-                icon: Award,
-                title: "ISO 9001",
-                desc: "Certified quality management ensuring consistent GSM, color, and tolerances.",
-                bullets: ["Documented QC checkpoints", "Spectrophotometer ink control", "Continuous process audits"],
-              },
-              {
-                icon: ShieldCheck,
-                title: "Sedex Member",
-                desc: "Committed to ethical trade, safe working conditions, and supply chain integrity.",
-                bullets: ["Ethical labor compliance", "Health & safety audited", "UK/EU retail ready"],
-              },
-            ].map((cert) => (
-              <div
-                key={cert.title}
-                data-sr-wait=""
-                className="rounded-3xl border border-white/10 bg-[#1A1A18] p-8 space-y-5"
-              >
-                <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-black">
-                  <cert.icon className="h-7 w-7" />
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8">
+            {CERTIFICATIONS.map((cert, idx) => {
+              const Icon = idx === 0 ? Trees : ShieldCheck;
+              return (
+                <div
+                  key={cert.code}
+                  data-sr-wait=""
+                  className="rounded-3xl border border-white/10 bg-[#1A1A18] p-8 space-y-6"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-black">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                        {cert.code}
+                      </p>
+                      <h3 className="text-xl font-bold text-white">{cert.name}</h3>
+                    </div>
+                  </div>
+                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/10 bg-white p-3">
+                    <Image
+                      src={cert.image}
+                      alt={cert.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 520px"
+                      className="object-contain"
+                    />
+                  </div>
+                  <p className="text-sm text-neutral-400 leading-relaxed">
+                    {cert.scope}
+                  </p>
                 </div>
-                <h3 className="text-2xl font-bold text-white">{cert.title}</h3>
-                <p className="text-sm text-neutral-400 leading-relaxed">
-                  {cert.desc}
-                </p>
-                <ul className="space-y-2 pt-2">
-                  {cert.bullets.map((b) => (
-                    <li key={b} className="flex items-center gap-2 text-xs text-neutral-300">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { BRAND } from "@/lib/site-data";
@@ -15,7 +16,7 @@ const COMPANY_LINKS = [
   {
     label: "Our Facility",
     href: "/facility",
-    desc: "22,500 sq ft offset, die-cutting & rigid box plant.",
+    desc: "CTP, offset, flexo & finishing plant in Faisalabad.",
   },
   {
     label: "Our Process",
@@ -114,135 +115,163 @@ const PRODUCT_EXPLORE = [
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [openMenu, setOpenMenu] = useState<"company" | "products" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      // Smooth progressive scrub from 0px to 140px like GSAP ScrollTrigger
+      const p = Math.min(Math.max(window.scrollY / 140, 0), 1);
+      setScrollProgress(p);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const logoScale = 1 - scrollProgress * 0.45;
+  const logoOpacity = 1 - scrollProgress;
+  const ctaOpacity = Math.max(1 - scrollProgress * 1.35, 0);
+
   const leftItems = openMenu === "company" ? COMPANY_LINKS : PRODUCT_MENU_ITEMS;
   const rightItems = openMenu === "company" ? COMPANY_EXPLORE : PRODUCT_EXPLORE;
 
+  const isCompanyActive = ["/about", "/facility", "/process", "/sustainability", "/blog"].includes(pathname);
+  const isProductsActive = pathname.startsWith("/products");
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out ${
-        scrolled
-          ? "bg-[#131312]/85 backdrop-blur-xl backdrop-saturate-150 border-b border-white/10"
-          : "bg-[#131312] border-b border-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-[120] w-full pointer-events-none"
       onMouseLeave={() => setOpenMenu(null)}
     >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Choice Printers Logo */}
-        <Link
-          href="/"
-          className="flex items-center text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-lg"
-          onClick={() => setMobileOpen(false)}
-          aria-label="Choice Printers Home"
-        >
-          <ChoiceLogo size="md" />
-        </Link>
-
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-neutral-300">
-          <div
-            className="relative"
-            onMouseEnter={() => setOpenMenu("company")}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-5 pb-3">
+        <div className="relative flex h-16 items-center justify-between">
+          {/* Left Zone: Monogram-Only Logo (progressively shrinks & fades as you scroll) */}
+          <Link
+            href="/"
+            className="flex items-center text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-lg origin-left transition-[transform,opacity] duration-150 ease-out"
+            style={{
+              transform: `scale(${logoScale})`,
+              opacity: logoOpacity,
+              pointerEvents: logoOpacity < 0.08 ? "none" : "auto",
+            }}
+            onClick={() => setMobileOpen(false)}
+            aria-label="Choice Printers Home"
           >
-            <button
-              type="button"
-              onClick={() =>
-                setOpenMenu(openMenu === "company" ? null : "company")
-              }
-              className="flex items-center gap-1 py-2 hover:text-white transition-colors cursor-pointer"
+            <ChoiceLogo size="lg" monogramOnly />
+          </Link>
+
+          {/* Center Zone: Floating Glossy Liquid-Glass Pill */}
+          <div className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none">
+            <nav
+              aria-label="Primary Navigation"
+              className="pointer-events-auto glass-surface flex items-center gap-1 rounded-full px-2.5 py-1.5 transition-all duration-300"
             >
-              Company
-              <ChevronDown
-                className={`h-4 w-4 transition-transform duration-200 ${
-                  openMenu === "company" ? "rotate-180 text-white" : ""
+              <Link
+                href="/"
+                onMouseEnter={() => setOpenMenu(null)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-all ${
+                  pathname === "/"
+                    ? "bg-white text-black shadow-sm"
+                    : "text-neutral-200 hover:bg-white/10 hover:text-white"
                 }`}
-              />
-            </button>
+              >
+                Home
+              </Link>
+
+              <button
+                type="button"
+                onMouseEnter={() => setOpenMenu("company")}
+                onClick={() =>
+                  setOpenMenu(openMenu === "company" ? null : "company")
+                }
+                className={`flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  isCompanyActive || openMenu === "company"
+                    ? "bg-white text-black shadow-sm"
+                    : "text-neutral-200 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                Company
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    openMenu === "company" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              <button
+                type="button"
+                onMouseEnter={() => setOpenMenu("products")}
+                onClick={() =>
+                  setOpenMenu(openMenu === "products" ? null : "products")
+                }
+                className={`flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  isProductsActive || openMenu === "products"
+                    ? "bg-white text-black shadow-sm"
+                    : "text-neutral-200 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                Products
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    openMenu === "products" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {[
+                { label: "Services", href: "/services" },
+                { label: "Industries", href: "/industries" },
+                { label: "Options", href: "/options" },
+                { label: "Contact", href: "/contact" },
+              ].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onMouseEnter={() => setOpenMenu(null)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
+                    pathname === link.href
+                      ? "bg-white text-black shadow-sm"
+                      : "text-neutral-200 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
           </div>
 
-          <div
-            className="relative"
-            onMouseEnter={() => setOpenMenu("products")}
-          >
+          {/* Right Zone: CTA (scrubs out smoothly on scroll) + Mobile Glass Menu Button */}
+          <div className="flex items-center gap-3">
+            <Link
+              href="/quote"
+              className="hidden lg:inline-flex items-center justify-center rounded-full bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-black shadow-lg transition-[transform,opacity] duration-150 ease-out hover:bg-neutral-200"
+              style={{
+                opacity: ctaOpacity,
+                transform: `scale(${1 - (1 - ctaOpacity) * 0.15})`,
+                pointerEvents: ctaOpacity < 0.08 ? "none" : "auto",
+              }}
+            >
+              Get Quote
+            </Link>
             <button
               type="button"
-              onClick={() =>
-                setOpenMenu(openMenu === "products" ? null : "products")
-              }
-              className="flex items-center gap-1 py-2 hover:text-white transition-colors cursor-pointer"
+              aria-label="Toggle Menu"
+              className="pointer-events-auto lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full glass-surface text-white transition-transform hover:scale-105 cursor-pointer"
+              onClick={() => setMobileOpen((prev) => !prev)}
             >
-              Products
-              <ChevronDown
-                className={`h-4 w-4 transition-transform duration-200 ${
-                  openMenu === "products" ? "rotate-180 text-white" : ""
-                }`}
-              />
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
-
-          <Link
-            href="/services"
-            className="py-2 hover:text-white transition-colors"
-            onMouseEnter={() => setOpenMenu(null)}
-          >
-            Services
-          </Link>
-          <Link
-            href="/industries"
-            className="py-2 hover:text-white transition-colors"
-            onMouseEnter={() => setOpenMenu(null)}
-          >
-            Industries
-          </Link>
-          <Link
-            href="/options"
-            className="py-2 hover:text-white transition-colors"
-            onMouseEnter={() => setOpenMenu(null)}
-          >
-            Options Library
-          </Link>
-          <Link
-            href="/contact"
-            className="py-2 hover:text-white transition-colors"
-            onMouseEnter={() => setOpenMenu(null)}
-          >
-            Contact
-          </Link>
-        </nav>
-
-        {/* Desktop CTA + Mobile Toggle */}
-        <div className="flex items-center gap-3">
-          <Link
-            href="/quote"
-            className="hidden sm:inline-flex items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-black transition-all duration-200 hover:bg-neutral-200"
-          >
-            Get Quote
-          </Link>
-          <button
-            type="button"
-            aria-label="Toggle Menu"
-            className="lg:hidden inline-flex items-center justify-center rounded-lg border border-white/15 p-2 text-white hover:bg-white/10 transition-colors"
-            onClick={() => setMobileOpen((prev) => !prev)}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
         </div>
       </div>
 
-      {/* Floating Rounded Two-Panel Mega Menu (Matches colourclubprinters.com) */}
+      {/* Floating Rounded Two-Panel Mega Menu */}
       {openMenu && (
-        <div className="hidden lg:block pointer-events-none fixed inset-x-0 top-[68px] z-50 px-4">
-          <div className="pointer-events-auto mx-auto max-w-[780px] rounded-2xl border border-white/12 bg-[#1A1A18] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] overflow-hidden grid grid-cols-12">
+        <div className="hidden lg:block pointer-events-none fixed inset-x-0 top-[76px] z-50 px-4">
+          <div className="pointer-events-auto mx-auto max-w-[780px] rounded-2xl border border-white/15 bg-[#1A1A18]/95 backdrop-blur-2xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden grid grid-cols-12">
             {/* Left Category Panel */}
             <div className="col-span-7 p-7 bg-[#1A1A18]">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400 mb-4">
@@ -296,7 +325,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#131312] px-4 py-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div className="pointer-events-auto lg:hidden mx-4 mt-1 rounded-3xl glass-surface px-4 py-5 space-y-4 max-h-[82vh] overflow-y-auto">
           <div className="space-y-1">
             <p className="px-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
               Company

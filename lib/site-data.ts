@@ -31,22 +31,24 @@ export const BRAND = {
   established: "2001",
 };
 
-export const TRUSTED_BRANDS = [
-  "LCI (Lucky Core Industries)",
-  "ICI Pakistan",
-  "Novamed Group of Companies",
-  "Searle Pakistan Limited",
-  "CSH (Caring & Serving Health)",
-  "Ray Pharma (Pvt) Ltd.",
-  "Kohinoor Textile Mills Ltd.",
-  "National",
-  "Sunnair Textiles",
-  "Maheen Textile Mills (Pvt) Ltd.",
-  "Crestex",
-  "Sadaqat",
-  "Royal Home Brands",
-  "Pak Home Textile",
+export const CLIENT_LOGOS = [
+  { name: "LCI (Lucky Core Industries)", logo: "/images/clients/lci.svg" },
+  { name: "ICI Pakistan", logo: "/images/clients/ici-pakistan.svg" },
+  { name: "Novamed Group of Companies", logo: "/images/clients/novamed.svg" },
+  { name: "Searle Pakistan Limited", logo: "/images/clients/searle.svg" },
+  { name: "CSH (Caring & Serving Health)", logo: "/images/clients/csh.svg" },
+  { name: "Ray Pharma (Pvt) Ltd.", logo: "/images/clients/ray-pharma.svg" },
+  { name: "Kohinoor Textile Mills Ltd.", logo: "/images/clients/kohinoor.svg" },
+  { name: "National", logo: "/images/clients/national.svg" },
+  { name: "Sunnair Textiles", logo: "/images/clients/sunnair.svg" },
+  { name: "Maheen Textile Mills (Pvt) Ltd.", logo: "/images/clients/maheen.svg" },
+  { name: "Crestex", logo: "/images/clients/crestex.svg" },
+  { name: "Sadaqat", logo: "/images/clients/sadaqat.svg" },
+  { name: "Royal Home Brands", logo: "/images/clients/royal-home.svg" },
+  { name: "Pak Home Textile", logo: "/images/clients/pak-home.svg" },
 ];
+
+export const TRUSTED_BRANDS = CLIENT_LOGOS.map((c) => c.name);
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
@@ -479,6 +481,7 @@ export const CERTIFICATIONS = [
     scope:
       "Purchase of FSC Mix and FSC Recycled paper-based raw material and processing & production of FSC Mix & FSC Recycled Printed Products under the transfer system.",
     site: "Chak No. 123 RB Ali Road School Wali Gali, Sidhupura, Faisalabad, Pakistan",
+    image: "/images/certificates/fsc-certificate.png",
   },
   {
     name: "OEKO-TEX® Standard 100 Certified",
@@ -488,6 +491,7 @@ export const CERTIFICATIONS = [
     scope:
       "Pigment, flock, printed and woven labels, satin and twill tapes, and ribbons tested for harmful substances across textile and apparel applications.",
     site: "Faisalabad Textile & Label Production Group",
+    image: "/images/certificates/oekotex-certificate.png",
   },
 ];
 
@@ -553,4 +557,5 @@ export const FBR_REGISTRATION = {
   taxOffice: "RTO Faisalabad",
   principalActivity: "181200 — Manufacturing / Printing and service activities related to printing",
   registeredAddress: "P-75, Street No. 1, Eid Gah Road, Faisalabad Lyallpur Town",
+  image: "/images/certificates/fbr-certificate.png",
 };

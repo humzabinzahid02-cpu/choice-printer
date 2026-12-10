@@ -101,7 +101,7 @@ export default function ContactPage() {
               </div>
               <div className="flex justify-between border-b border-white/10 pb-3">
                 <span className="text-neutral-400">Established</span>
-                <span className="font-semibold text-white">1996</span>
+                <span className="font-semibold text-white">2001</span>
               </div>
               <div className="flex justify-between border-b border-white/10 pb-3">
                 <span className="text-neutral-400">Export Markets</span>

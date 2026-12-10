@@ -26,7 +26,7 @@ const STEPS = [
     num: "04",
     title: "Production",
     desc: "Your packaging moves through CTP prepress, multi-color offset printing, lamination, foil stamping, die-cutting, and gluing.",
-    checks: ["Spectrophotometer ink control", "Inline die-cut inspection", "ISO 9001 batch sign-off"],
+    checks: ["Spectrophotometer ink control", "Inline die-cut inspection", "FSC® batch sign-off"],
   },
   {
     num: "05",
