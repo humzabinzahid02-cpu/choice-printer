@@ -14,14 +14,14 @@ export function ProductVisual({
   image,
   className = "",
 }: ProductVisualProps) {
-  const src = image ?? `/images/${slug}.svg`;
+  const src = image ?? `/images/${slug}.png`;
 
   if (src.endsWith(".svg")) {
     return (
       /* eslint-disable-next-line @next/next/no-img-element */
       <img
         src={src}
-        alt={`${title} by Choice Printer`}
+        alt={`${title} by Choice Printers`}
         loading="lazy"
         className={`h-full w-full object-cover ${className}`}
       />
@@ -31,7 +31,7 @@ export function ProductVisual({
   return (
     <Image
       src={src}
-      alt={`${title} by Choice Printer`}
+      alt={`${title} by Choice Printers`}
       fill
       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
       className={`object-cover ${className}`}

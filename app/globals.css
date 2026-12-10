@@ -78,7 +78,7 @@ button {
 
 [data-sr] {
   animation-name: sr-move, sr-fade;
-  animation-duration: 0.7s, 1s;
+  animation-duration: 0.45s, 0.5s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1),
     cubic-bezier(0.4, 0, 0.2, 1);
   animation-delay: var(--sr-d, 0s), var(--sr-d, 0s);
@@ -106,13 +106,13 @@ button {
   box-decoration-break: clone;
   background-image: linear-gradient(
     90deg,
-    #ffffff 0px,
-    #ffffff 34%,
-    #53a4cf 43%,
-    #f3d573 50%,
+    #ffffff 0%,
+    #ffffff 38%,
+    #53a4cf 45%,
+    #f3d573 51%,
     #da5b9b 57%,
     #ffffff 63%,
-    transparent 68%,
+    transparent 70%,
     transparent
   );
   background-position: 100% 0px;
@@ -126,7 +126,7 @@ button {
 
 .gradient-text-animate.gradient-text-animate--play,
 .gradient-text-animate-auto {
-  animation: 5.2s ease-in-out 0.25s 1 normal forwards running
+  animation: 1.2s ease-out 0.1s 1 normal forwards running
     gradient-text-animate-sweep;
 }
 
@@ -141,22 +141,20 @@ button {
   background-position: 0px 0px;
 }
 
-/* Soft-square button with full vibrant CMYK packaging gradient fill & black text */
+/* Soft-square crisp white button with black text & subtle CMYK hover glow */
 .btn-cmyk-accent {
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background-color: #ffffff;
+  background-image: none;
   color: #000000;
-  background-image: linear-gradient(
-    90deg,
-    #63b5e0 0%,
-    #e572ac 52%,
-    #f5da7d 100%
-  );
-  box-shadow:
-    0 8px 26px -6px rgba(83, 164, 207, 0.45),
-    0 6px 20px -6px rgba(218, 91, 155, 0.35);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  transition: background-color 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease;
 }
 .btn-cmyk-accent:hover {
-  filter: brightness(1.06);
+  background-color: #f2f2f0;
+  box-shadow:
+    0 8px 26px -6px rgba(83, 164, 207, 0.35),
+    0 4px 18px -6px rgba(218, 91, 155, 0.25);
 }
 
 /* =========================================================

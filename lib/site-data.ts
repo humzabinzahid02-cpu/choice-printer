@@ -236,7 +236,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Bespoke structural engineering, tuck-end folding cartons, gable boxes, and multi-SKU kits built to your exact product geometry.",
     heroSubtitle:
       "Tailored dielines engineered from scratch to protect your product and maximize shelf presence.",
-    image: "/images/custom-packaging.svg",
+    image: "/images/custom-packaging.png",
     accentColor: "#da5b9b",
     highlights: [
       "In-house CAD structural design & dieline prototyping",
@@ -268,7 +268,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Countertop PDQ trays, shelf-ready packaging (SRP), header cards, and freestanding retail display units built for high-traffic stores.",
     heroSubtitle:
       "Turn retail aisles into brand experiences with sturdy, quick-setup display units.",
-    image: "/images/retail-display-packaging.svg",
+    image: "/images/retail-display-packaging.png",
     accentColor: "#f3d573",
     highlights: [
       "Perforated tear-away SRP cartons for fast shelf stocking",
@@ -300,7 +300,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "100% recycled kraft, FSC-certified paperboard, soy-based inks, and plastic-free molded or fluted inserts.",
     heroSubtitle:
       "Sustainable packaging that hits strict ESG goals without sacrificing print sharpness or structural strength.",
-    image: "/images/eco-friendly-packaging.svg",
+    image: "/images/eco-friendly-packaging.png",
     accentColor: "#0f5a45",
     highlights: [
       "FSC-certified & 100% post-consumer recycled boards",
@@ -331,7 +331,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Brand lookbooks, product catalogs, swing manuals, thank-you inserts, and corporate stationery printed with offset precision.",
     heroSubtitle:
       "Consistent brand collateral to accompany every shipment, trade show, and showroom.",
-    image: "/images/business-print-materials.svg",
+    image: "/images/business-print-materials.png",
     accentColor: "#53a4cf",
     highlights: [
       "Saddle-stitched & perfect-bound catalogs",

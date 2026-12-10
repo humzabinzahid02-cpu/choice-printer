@@ -85,7 +85,7 @@ export function ScrollRevealObserver() {
         });
         mo.observe(document.body, { childList: true, subtree: true });
       });
-    }, 150);
+    }, 60);
 
     return () => {
       window.clearTimeout(timerId);

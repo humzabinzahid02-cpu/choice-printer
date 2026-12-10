@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <radialGradient id="glow-c" cx="25%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#53A4CF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1A1A18" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-m" cx="75%" cy="28%" r="45%">
+      <stop offset="0%" stop-color="#DA5B9B" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#1A1A18" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-y" cx="55%" cy="78%" r="45%">
+      <stop offset="0%" stop-color="#F3D573" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1A1A18" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cmyk-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#53A4CF"/>
+      <stop offset="50%" stop-color="#DA5B9B"/>
+      <stop offset="100%" stop-color="#F3D573"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="520" rx="28" fill="#181816"/>
+  <rect width="800" height="520" rx="28" fill="url(#glow-c)"/>
+  <rect width="800" height="520" rx="28" fill="url(#glow-m)"/>
+  <rect width="800" height="520" rx="28" fill="url(#glow-y)"/>
+
+  <!-- Offset Registration Marks -->
+  <g stroke="rgba(255,255,255,0.28)" stroke-width="1.5">
+    <circle cx="48" cy="48" r="10"/>
+    <line x1="32" y1="48" x2="64" y2="48"/>
+    <line x1="48" y1="32" x2="48" y2="64"/>
+
+    <circle cx="752" cy="48" r="10"/>
+    <line x1="736" y1="48" x2="768" y2="48"/>
+    <line x1="752" y1="32" x2="752" y2="64"/>
+  </g>
+
+  <!-- CMYK Color Calibration Strip -->
+  <g transform="translate(88, 38)">
+    <rect x="0" y="0" width="22" height="10" rx="2" fill="#53A4CF"/>
+    <rect x="28" y="0" width="22" height="10" rx="2" fill="#DA5B9B"/>
+    <rect x="56" y="0" width="22" height="10" rx="2" fill="#F3D573"/>
+    <rect x="84" y="0" width="22" height="10" rx="2" fill="#0F5A45"/>
+    <rect x="112" y="0" width="22" height="10" rx="2" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Fanned CMYK Pantone Swatch Deck (Left) -->
+  <g transform="translate(150, 145)">
+    <rect x="0" y="28" width="96" height="220" rx="14" transform="rotate(-18 48 180)" fill="#53A4CF"/>
+    <rect x="14" y="42" width="68" height="92" rx="8" transform="rotate(-18 48 180)" fill="rgba(255,255,255,0.18)"/>
+
+    <rect x="34" y="18" width="96" height="220" rx="14" transform="rotate(-7 82 180)" fill="#DA5B9B"/>
+    <rect x="48" y="32" width="68" height="92" rx="8" transform="rotate(-7 82 180)" fill="rgba(255,255,255,0.18)"/>
+
+    <rect x="70" y="12" width="96" height="220" rx="14" transform="rotate(4 118 180)" fill="#F3D573"/>
+    <rect x="84" y="26" width="68" height="92" rx="8" transform="rotate(4 118 180)" fill="rgba(0,0,0,0.12)"/>
+
+    <rect x="108" y="18" width="96" height="220" rx="14" transform="rotate(14 156 180)" fill="#0F5A45"/>
+    <circle cx="156" cy="215" r="8" fill="#FFFFFF" fill-opacity="0.8"/>
+  </g>
+
+  <!-- Isometric Eco Kraft & Printed Folding Carton (Right) -->
+  <g transform="translate(430, 110)">
+    <!-- Box top face -->
+    <polygon points="150,30 280,95 150,160 20,95" fill="#2A2A27" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+    <!-- Box left face -->
+    <polygon points="20,95 150,160 150,310 20,245" fill="#20201D" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+    <!-- Box right face -->
+    <polygon points="150,160 280,95 280,245 150,310" fill="#161614" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+
+    <!-- Vibrant CMYK Belly Band wrapping the carton -->
+    <polygon points="80,62 210,127 150,157 20,92" fill="url(#cmyk-bar)" fill-opacity="0.92"/>
+    <polygon points="20,92 150,157 150,205 20,140" fill="#53A4CF" fill-opacity="0.85"/>
+    <polygon points="150,157 210,127 210,175 150,205" fill="#DA5B9B" fill-opacity="0.85"/>
+
+    <!-- Eco Leaf Emblem on Right Face -->
+    <g transform="translate(198, 200)">
+      <circle cx="24" cy="24" r="22" fill="#0F5A45" fill-opacity="0.35" stroke="#34D399" stroke-width="1.5"/>
+      <path d="M16 30C16 20 24 14 33 14C33 23 27 31 16 30Z" fill="#34D399"/>
+    </g>
+  </g>
+
+  <!-- Bottom Print Color Spectrum Bar -->
+  <rect x="48" y="472" width="704" height="6" rx="3" fill="url(#cmyk-bar)" opacity="0.85"/>
+</svg>

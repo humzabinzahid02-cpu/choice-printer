@@ -17,10 +17,9 @@ import {
 } from "lucide-react";
 import { ProductVisual } from "@/components/ProductVisual";
 import { ClientCarousel } from "@/components/ClientCarousel";
+import { CertificateShowcase } from "@/components/CertificateShowcase";
 import {
   BRAND,
-  CERTIFICATIONS,
-  FBR_REGISTRATION,
   PROCESS_STEPS,
   PRODUCT_CATEGORIES,
 } from "@/lib/site-data";
@@ -513,73 +512,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Proof of Authority — Cropped Official Certificates */}
-          <div className="mt-16 rounded-3xl border border-white/10 bg-[#161615] p-8 sm:p-10">
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#53A4CF]">
-                  Proof of Authority
-                </p>
-                <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-white">
-                  Verified Certifications &amp; Registration
-                </h3>
-              </div>
-              <Link
-                href="/legal-and-certifications"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#53A4CF] transition-colors"
-              >
-                View full credentials <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {CERTIFICATIONS.map((cert) => (
-                <Link
-                  key={cert.code}
-                  href="/legal-and-certifications"
-                  className="group rounded-2xl border border-white/10 bg-[#1A1A18] p-5 transition-colors hover:border-white/25 flex flex-col justify-between gap-4"
-                >
-                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-white p-2">
-                    <Image
-                      src={cert.image}
-                      alt={cert.name}
-                      fill
-                      unoptimized
-                      sizes="(max-width: 768px) 100vw, 420px"
-                      className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-[#53A4CF]">{cert.code}</p>
-                    <p className="mt-1 text-base font-bold text-white">{cert.name}</p>
-                  </div>
-                </Link>
-              ))}
-
-              <Link
-                href="/legal-and-certifications"
-                className="group rounded-2xl border border-white/10 bg-[#1A1A18] p-5 transition-colors hover:border-white/25 flex flex-col justify-between gap-4"
-              >
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-white p-2 flex items-center justify-center">
-                  <Image
-                    src={FBR_REGISTRATION.image}
-                    alt="FBR Tax Registration Certificate — Choice Printers"
-                    fill
-                    unoptimized
-                    sizes="(max-width: 768px) 100vw, 420px"
-                    className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-[#F3D573]">
-                    Reg. {FBR_REGISTRATION.registrationNo}
-                  </p>
-                  <p className="mt-1 text-base font-bold text-white">
-                    FBR Active Taxpayer &amp; Sales Tax
-                  </p>
-                </div>
-              </Link>
-            </div>
+          {/* Compact Experience & Proof of Authority Credentials */}
+          <div className="mt-16">
+            <CertificateShowcase />
           </div>
         </div>
       </section>

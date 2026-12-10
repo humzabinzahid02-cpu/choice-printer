@@ -12,7 +12,8 @@ import {
   Trees,
 } from "lucide-react";
 import { BottomCta } from "@/components/BottomCta";
-import { BRAND, CERTIFICATIONS } from "@/lib/site-data";
+import { CertificateShowcase } from "@/components/CertificateShowcase";
+import { BRAND } from "@/lib/site-data";
 
 const LEAVES = [
   { left: "8%", size: 22, fallDur: "11s", swayDur: "3.8s", delay: "0s", swayW: "22px", baseRot: "15deg", rotI: "25deg" },
@@ -73,8 +74,17 @@ export default function SustainabilityPage() {
             <p className="mt-6 text-base text-neutral-400 leading-relaxed">
               Every structural dieline is optimized to minimize board offcuts,
               eliminate unnecessary plastic trays, and ensure end-of-life
-              recyclability across UK, EU, and US recovery streams.
+              recyclability across textile and pharmaceutical recovery streams.
             </p>
+            <div className="mt-8 relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#181816]">
+              <Image
+                src="/images/eco-color-prints.png"
+                alt="Choice Printers Eco-Friendly Kraft Cartons & CMYK Color Swatches"
+                fill
+                sizes="(max-width: 1024px) 100vw, 600px"
+                className="object-cover"
+              />
+            </div>
           </div>
 
           <div data-sr-wait="" style={{ "--sr-d": "120ms" } as React.CSSProperties} className="space-y-6">
@@ -120,42 +130,8 @@ export default function SustainabilityPage() {
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8">
-            {CERTIFICATIONS.map((cert, idx) => {
-              const Icon = idx === 0 ? Trees : ShieldCheck;
-              return (
-                <div
-                  key={cert.code}
-                  data-sr-wait=""
-                  className="rounded-3xl border border-white/10 bg-[#1A1A18] p-8 space-y-6"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-black">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                        {cert.code}
-                      </p>
-                      <h3 className="text-xl font-bold text-white">{cert.name}</h3>
-                    </div>
-                  </div>
-                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/10 bg-white p-3">
-                    <Image
-                      src={cert.image}
-                      alt={cert.name}
-                      fill
-                      unoptimized
-                      sizes="(max-width: 768px) 100vw, 600px"
-                      className="object-contain"
-                    />
-                  </div>
-                  <p className="text-sm text-neutral-400 leading-relaxed">
-                    {cert.scope}
-                  </p>
-                </div>
-              );
-            })}
+          <div className="mt-12">
+            <CertificateShowcase showStats={false} />
           </div>
         </div>
       </section>
