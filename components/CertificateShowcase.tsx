@@ -86,7 +86,7 @@ export function CertificateShowcase({
         {showStats && (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { val: "15+ Years", label: "Packaging Industry Experience" },
+              { val: "24+ Years", label: "Packaging Industry Experience" },
               { val: "Since 2001", label: "FBR Registered Press" },
               { val: "12 Machines", label: "Prepress, Offset & Flexo" },
               { val: "FSC® + OEKO", label: "Certified Compliance" },

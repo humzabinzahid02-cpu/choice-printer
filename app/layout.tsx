@@ -4,6 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingControls } from "@/components/FloatingControls";
 import { ScrollRevealObserver } from "@/components/ScrollRevealObserver";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -29,6 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="min-h-screen min-w-0 bg-[#131312] text-white antialiased flex flex-col">
+        <SmoothScroll />
         <ScrollRevealObserver />
         <Navbar />
         <main className="flex-1 pt-18">{children}</main>

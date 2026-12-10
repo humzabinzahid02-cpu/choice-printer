@@ -142,7 +142,7 @@ export default function IndustriesPage() {
           {/* Export Metrics Strip */}
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
             {[
-              { val: "15+ Yrs", label: "Packaging Experience" },
+              { val: "24+ Yrs", label: "Packaging Experience" },
               { val: "12", label: "Core Presses & Lines" },
               { val: "OEKO-TEX®", label: "Standard 100 Certified" },
               { val: "FSC®", label: "Chain-of-Custody" },

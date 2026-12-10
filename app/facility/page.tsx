@@ -140,7 +140,7 @@ export default function FacilityPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
             {[
               { val: "12", label: "Core Production Machines" },
-              { val: "15+ Yrs", label: "Packaging Industry Experience" },
+              { val: "24+ Yrs", label: "Packaging Industry Experience" },
               { val: "FSC®", label: "Chain-of-Custody Certified" },
               { val: "Since 2001", label: "FBR Registered Press" },
             ].map((stat) => (

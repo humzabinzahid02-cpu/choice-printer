@@ -28,11 +28,11 @@ export default function HomePage() {
   const featuredProducts = PRODUCT_CATEGORIES.slice(0, 6);
 
   return (
-    <div id="top" className="w-full overflow-x-hidden">
+    <div id="top" className="w-full -mt-[72px] overflow-x-clip">
       {/* =======================================================
           SECTION 0: HERO
           ======================================================= */}
-      <section className="relative -mt-18 flex min-h-[580px] sm:min-h-[min(712px,100vh)] items-center justify-center bg-[#131312] overflow-hidden px-4 sm:px-6 lg:px-8 pt-28 pb-12 sm:pt-32 sm:pb-16">
+      <section className="relative flex min-h-[620px] sm:min-h-[min(740px,100vh)] items-center justify-center bg-[#131312] overflow-hidden px-4 sm:px-6 lg:px-8 pt-28 pb-12 sm:pt-32 sm:pb-16">
         {/* Background Printing Video */}
         <video
           autoPlay
@@ -41,15 +41,15 @@ export default function HomePage() {
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80"
         >
           <source src="/videos/hero-printing.mp4" type="video/mp4" />
         </video>
 
-        {/* Matte-black gradient scrim for crisp foreground text readability */}
+        {/* Subtle bottom-only fade scrim so video fills all the way behind the navbar */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#131312]/65 via-[#131312]/40 to-[#131312]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#131312]/35 to-[#131312]"
         />
 
         <div className="relative z-10 mx-auto max-w-5xl text-center">
@@ -102,7 +102,7 @@ export default function HomePage() {
       {/* =======================================================
           SECTION 1: TRUSTED BY LEADING BRANDS
           ======================================================= */}
-      <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#131312] pt-16 pb-12 sm:pt-20 sm:pb-14 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl text-center">
           <h2 className="gradient-text-animate text-3xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
             Trusted by Leading Brands
@@ -166,7 +166,7 @@ export default function HomePage() {
       {/* =======================================================
           SECTION 2: OUR PRODUCT RANGE (3x2 GRID)
           ======================================================= */}
-      <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#131312] py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
             <h2 className="gradient-text-animate text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
@@ -227,11 +227,11 @@ export default function HomePage() {
       {/* =======================================================
           SECTION 3: WHY CHOOSE CHOICE PRINTER
           ======================================================= */}
-      <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#131312] py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
-            <h2 className="gradient-text-animate text-3xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
-              Over 15 years of excellence in packaging and printing
+            <h2 className="gradient-text-animate text-3xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.025em]">
+              24+ Years of Packaging Excellence
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">
               Built on precision offset machinery, disciplined quality control,

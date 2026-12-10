@@ -17,7 +17,7 @@ export const BRAND = {
   name: "Choice Printers",
   shortName: "Choice Printers",
   slogan: "Transforming Thoughts Into Tangible Prints",
-  tagline: "Transforming Thoughts Into Tangible Prints · Over 15 Years of Excellence",
+  tagline: "Transforming Thoughts Into Tangible Prints · Est. 2001",
   legalName: "Choice Printers — Manufacturing, Printing & Packaging Services",
   ceo: "Muhammad Imran",
   city: "Faisalabad, Pakistan",
