@@ -15,7 +15,6 @@ import {
   Sparkles,
   Trees,
 } from "lucide-react";
-import { HalftoneCanvas } from "@/components/HalftoneCanvas";
 import { ProductVisual } from "@/components/ProductVisual";
 import { ClientCarousel } from "@/components/ClientCarousel";
 import {
@@ -34,10 +33,25 @@ export default function HomePage() {
       {/* =======================================================
           SECTION 0: HERO
           ======================================================= */}
-      <section className="relative flex min-h-[min(640px,calc(100vh-72px))] items-center justify-center bg-[#131312] overflow-hidden px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="absolute inset-0">
-          <HalftoneCanvas />
-        </div>
+      <section className="relative -mt-18 flex min-h-[580px] sm:min-h-[min(712px,100vh)] items-center justify-center bg-[#131312] overflow-hidden px-4 sm:px-6 lg:px-8 pt-28 pb-12 sm:pt-32 sm:pb-16">
+        {/* Background Printing Video */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
+        >
+          <source src="/videos/hero-printing.mp4" type="video/mp4" />
+        </video>
+
+        {/* Matte-black gradient scrim for crisp foreground text readability */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#131312]/65 via-[#131312]/40 to-[#131312]"
+        />
 
         <div className="relative z-10 mx-auto max-w-5xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#161615]/90 px-4 py-1.5 text-xs font-medium text-neutral-200 backdrop-blur-md">
@@ -51,14 +65,15 @@ export default function HomePage() {
               <span className="gradient-text-animate gradient-text-animate--packaging-at-rest">
                 Packaging
               </span>
-              <svg
-                viewBox="0 0 36 36"
-                className="packaging-headline-star-spin ml-1.5 -mt-4 sm:-mt-6 h-5 w-5 sm:h-9 sm:w-9 text-[#DA5B9B] shrink-0"
-                fill="currentColor"
+              {/* 3 CMYK Circles accent (matching colourclubprinters.com) */}
+              <span
+                className="relative ml-2 sm:ml-3 -mt-5 sm:-mt-8 inline-block h-7 w-7 sm:h-11 sm:w-11 shrink-0"
                 aria-hidden="true"
               >
-                <path d="M18 0 L21.5 14.5 L36 18 L21.5 21.5 L18 36 L14.5 21.5 L0 18 L14.5 14.5 Z" />
-              </svg>
+                <span className="absolute left-0 top-1.5 sm:top-2 h-3.5 w-3.5 sm:h-5 sm:w-5 rounded-full bg-[#53A4CF]" />
+                <span className="absolute right-0.5 top-0 h-1.5 w-1.5 sm:h-2.5 sm:w-2.5 rounded-full bg-[#F3D573]" />
+                <span className="absolute right-0 bottom-0 h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 rounded-full bg-[#DA5B9B]" />
+              </span>
             </span>
           </h1>
 
@@ -71,13 +86,13 @@ export default function HomePage() {
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/quote"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black transition-all duration-200 hover:bg-neutral-200 hover:scale-[1.02]"
+              className="btn-cmyk-accent inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-8 py-4 text-sm font-semibold text-black transition-all duration-200 hover:scale-[1.02]"
             >
               Get Instant Quote <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/products"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/20 bg-[#141413] px-8 py-4 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/10"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/20 bg-[#141413] px-8 py-4 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/10"
             >
               Explore Products
             </Link>
@@ -202,7 +217,7 @@ export default function HomePage() {
           <div className="mt-12 text-center">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black hover:bg-neutral-200 transition-colors"
+              className="btn-cmyk-accent inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-semibold text-black transition-colors"
             >
               View All 8 Categories <ArrowRight className="h-4 w-4" />
             </Link>
@@ -216,8 +231,8 @@ export default function HomePage() {
       <section className="bg-[#131312] py-24 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
-            <h2 className="gradient-text-animate text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
-              Three decades of excellence in packaging and printing
+            <h2 className="gradient-text-animate text-3xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.025em]">
+              Over 15 years of excellence in packaging and printing
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base text-neutral-400">
               Built on precision offset machinery, disciplined quality control,
@@ -529,7 +544,8 @@ export default function HomePage() {
                       src={cert.image}
                       alt={cert.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, 340px"
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, 420px"
                       className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </div>
@@ -549,7 +565,8 @@ export default function HomePage() {
                     src={FBR_REGISTRATION.image}
                     alt="FBR Tax Registration Certificate — Choice Printers"
                     fill
-                    sizes="(max-width: 768px) 100vw, 340px"
+                    unoptimized
+                    sizes="(max-width: 768px) 100vw, 420px"
                     className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </div>

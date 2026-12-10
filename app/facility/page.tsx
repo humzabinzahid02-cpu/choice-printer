@@ -34,7 +34,7 @@ export default function FacilityPage() {
           <div className="mt-10">
             <Link
               href="/quote"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black hover:bg-neutral-200 transition-colors"
+              className="btn-cmyk-accent inline-flex items-center gap-2 rounded-xl px-8 py-4 text-sm font-semibold text-black transition-colors"
             >
               Start Your Project <ArrowRight className="h-4 w-4" />
             </Link>
@@ -231,7 +231,7 @@ export default function FacilityPage() {
           <div className="mt-12 text-center">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black hover:bg-neutral-200 transition-colors"
+              className="btn-cmyk-accent inline-flex items-center gap-2 rounded-xl px-8 py-4 text-sm font-semibold text-black transition-colors"
             >
               Schedule a Facility Tour <ArrowRight className="h-4 w-4" />
             </Link>

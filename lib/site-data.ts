@@ -481,7 +481,7 @@ export const CERTIFICATIONS = [
     scope:
       "Purchase of FSC Mix and FSC Recycled paper-based raw material and processing & production of FSC Mix & FSC Recycled Printed Products under the transfer system.",
     site: "Chak No. 123 RB Ali Road School Wali Gali, Sidhupura, Faisalabad, Pakistan",
-    image: "/images/certificates/fsc-certificate.png",
+    image: "/images/certificates/fsc-certificate-hd.png",
   },
   {
     name: "OEKO-TEX® Standard 100 Certified",
@@ -491,7 +491,7 @@ export const CERTIFICATIONS = [
     scope:
       "Pigment, flock, printed and woven labels, satin and twill tapes, and ribbons tested for harmful substances across textile and apparel applications.",
     site: "Faisalabad Textile & Label Production Group",
-    image: "/images/certificates/oekotex-certificate.png",
+    image: "/images/certificates/oekotex-certificate-hd.png",
   },
 ];
 

@@ -30,7 +30,8 @@ export default function LegalAndCertificationsPage() {
                 src={cert.image}
                 alt={cert.name}
                 fill
-                sizes="(max-width: 1024px) 100vw, 520px"
+                unoptimized
+                sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-contain"
               />
             </div>
@@ -68,6 +69,7 @@ export default function LegalAndCertificationsPage() {
             src={FBR_REGISTRATION.image}
             alt="FBR Online Verification System — Choice Printers"
             fill
+            unoptimized
             sizes="1080px"
             className="object-contain"
           />

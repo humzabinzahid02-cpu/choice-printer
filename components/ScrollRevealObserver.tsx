@@ -10,6 +10,7 @@ export function ScrollRevealObserver() {
     let io: IntersectionObserver | null = null;
     let mo: MutationObserver | null = null;
     let rafId = 0;
+    let onScrollReveal: (() => void) | null = null;
 
     const timerId = window.setTimeout(() => {
       rafId = requestAnimationFrame(() => {
@@ -74,6 +75,10 @@ export function ScrollRevealObserver() {
 
         observeAll();
 
+        // Passive scroll fallback for older mobile browsers (e.g., iOS Safari on iPhone 6s)
+        onScrollReveal = () => observeAll();
+        window.addEventListener("scroll", onScrollReveal, { passive: true });
+
         // Watch for Suspense / dynamically streamed nodes so they never stay stuck at opacity: 0
         mo = new MutationObserver(() => {
           observeAll();
@@ -85,6 +90,9 @@ export function ScrollRevealObserver() {
     return () => {
       window.clearTimeout(timerId);
       cancelAnimationFrame(rafId);
+      if (onScrollReveal) {
+        window.removeEventListener("scroll", onScrollReveal);
+      }
       io?.disconnect();
       mo?.disconnect();
     };

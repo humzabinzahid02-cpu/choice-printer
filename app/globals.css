@@ -24,6 +24,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -31,6 +33,21 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans-apple);
   overflow-x: hidden;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 /* =========================================================
@@ -90,13 +107,12 @@ body {
   background-image: linear-gradient(
     90deg,
     #ffffff 0px,
-    #ffffff 33.33%,
-    #53a4cf 40%,
-    #da5b9b 45%,
+    #ffffff 34%,
+    #53a4cf 43%,
     #f3d573 50%,
-    #ffffff 55%,
-    #53a4cf 60%,
-    transparent 66.67%,
+    #da5b9b 57%,
+    #ffffff 63%,
+    transparent 68%,
     transparent
   );
   background-position: 100% 0px;
@@ -118,12 +134,29 @@ body {
   background-image: linear-gradient(
     90deg,
     #53a4cf 0%,
-    #da5b9b 38%,
-    #f3d573 72%,
-    #53a4cf 100%
+    #da5b9b 52%,
+    #f3d573 100%
   );
   background-size: 100% 100%;
   background-position: 0px 0px;
+}
+
+/* Soft-square button with full vibrant CMYK packaging gradient fill & black text */
+.btn-cmyk-accent {
+  border: none;
+  color: #000000;
+  background-image: linear-gradient(
+    90deg,
+    #63b5e0 0%,
+    #e572ac 52%,
+    #f5da7d 100%
+  );
+  box-shadow:
+    0 8px 26px -6px rgba(83, 164, 207, 0.45),
+    0 6px 20px -6px rgba(218, 91, 155, 0.35);
+}
+.btn-cmyk-accent:hover {
+  filter: brightness(1.06);
 }
 
 /* =========================================================

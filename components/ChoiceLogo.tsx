@@ -22,8 +22,9 @@ export function ChoiceLogo({
         <Image
           src="/images/choice-monogram.png"
           alt="Choice Printers"
-          width={120}
-          height={90}
+          width={1410}
+          height={815}
+          unoptimized
           className="h-auto w-auto object-contain"
           style={{ height: dim, width: "auto" }}
           priority
@@ -39,8 +40,9 @@ export function ChoiceLogo({
       <Image
         src="/images/choice-logo.png"
         alt="Choice Printers — Transforming Thoughts Into Tangible Prints"
-        width={220}
-        height={146}
+        width={1512}
+        height={1005}
+        unoptimized
         className="w-auto object-contain"
         style={{ height, width: "auto" }}
         priority

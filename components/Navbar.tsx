@@ -143,7 +143,7 @@ export function Navbar() {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-[120] w-full pointer-events-none"
+      className="fixed inset-x-0 top-0 z-[120] w-full lg:pointer-events-none"
       onMouseLeave={() => setOpenMenu(null)}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-3 pb-2 sm:pt-5 sm:pb-3">
@@ -153,9 +153,9 @@ export function Navbar() {
             href="/"
             className="flex items-center text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-lg origin-left transition-[transform,opacity] duration-150 ease-out"
             style={{
-              transform: `scale(${logoScale})`,
-              opacity: logoOpacity,
-              pointerEvents: logoOpacity < 0.08 ? "none" : "auto",
+              transform: `scale(${mobileOpen ? 1 : logoScale})`,
+              opacity: mobileOpen ? 1 : logoOpacity,
+              pointerEvents: !mobileOpen && logoOpacity < 0.08 ? "none" : "auto",
             }}
             onClick={() => setMobileOpen(false)}
             aria-label="Choice Printers Home"
@@ -252,7 +252,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/quote"
-              className="hidden lg:inline-flex items-center justify-center rounded-full bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-black shadow-lg transition-[transform,opacity] duration-150 ease-out hover:bg-neutral-200"
+              className="btn-cmyk-accent hidden lg:inline-flex items-center justify-center rounded-xl px-5 py-2 text-xs font-bold uppercase tracking-wider text-black transition-[transform,opacity] duration-150 ease-out"
               style={{
                 opacity: ctaOpacity,
                 transform: `scale(${1 - (1 - ctaOpacity) * 0.15})`,
@@ -264,7 +264,8 @@ export function Navbar() {
             <button
               type="button"
               aria-label="Toggle Menu"
-              className="pointer-events-auto lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full glass-surface text-white transition-transform hover:scale-105 cursor-pointer"
+              aria-expanded={mobileOpen}
+              className="pointer-events-auto relative z-10 lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full glass-surface text-white transition-transform active:scale-95 cursor-pointer touch-manipulation"
               onClick={() => setMobileOpen((prev) => !prev)}
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

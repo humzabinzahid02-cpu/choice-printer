@@ -145,7 +145,8 @@ export default function SustainabilityPage() {
                       src={cert.image}
                       alt={cert.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, 520px"
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, 600px"
                       className="object-contain"
                     />
                   </div>
