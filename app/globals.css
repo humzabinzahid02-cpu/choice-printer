@@ -78,7 +78,7 @@ button {
 
 [data-sr] {
   animation-name: sr-move, sr-fade;
-  animation-duration: 0.45s, 0.5s;
+  animation-duration: 0.7s, 1s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1),
     cubic-bezier(0.4, 0, 0.2, 1);
   animation-delay: var(--sr-d, 0s), var(--sr-d, 0s);

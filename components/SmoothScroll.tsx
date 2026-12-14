@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 
 /**
- * Adds a smooth, weighted desktop wheel-scroll glide (similar to Lenis)
- * so scroll-triggered text reveals and heading color sweeps are seen cleanly.
+ * Lenis-matched desktop smooth wheel scroll (lerp: 0.1, frame-rate independent)
+ * so headings and scroll-reveal cards trigger smoothly in view.
  * Native touch scrolling (iPhone/Android) and reduced-motion users keep native behavior.
  */
 export function SmoothScroll() {
@@ -18,6 +18,7 @@ export function SmoothScroll() {
     let currentY = window.scrollY;
     let targetY = window.scrollY;
     let rafId = 0;
+    let lastTime = 0;
     let isAnimating = false;
 
     const clampTarget = (y: number) => {
@@ -28,21 +29,27 @@ export function SmoothScroll() {
       return Math.min(Math.max(y, 0), maxScroll);
     };
 
-    const tick = () => {
+    const tick = (now: number) => {
+      const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+      lastTime = now;
+
       const diff = targetY - currentY;
       if (Math.abs(diff) < 0.5) {
         currentY = targetY;
         window.scrollTo({ top: currentY, behavior: "instant" });
         isAnimating = false;
+        lastTime = 0;
         return;
       }
-      currentY += diff * 0.085;
+
+      // Frame-rate independent exponential Lenis lerp (lerp = 0.1 @ 60fps)
+      const factor = 1 - Math.pow(1 - 0.1, dt * 60);
+      currentY += diff * factor;
       window.scrollTo({ top: currentY, behavior: "instant" });
       rafId = requestAnimationFrame(tick);
     };
 
     const onWheel = (e: WheelEvent) => {
-      // Allow native scrolling inside scrollable overlays/modals/inputs
       const targetEl = e.target as HTMLElement | null;
       if (
         targetEl?.closest(
@@ -58,9 +65,9 @@ export function SmoothScroll() {
       if (!isAnimating) {
         currentY = window.scrollY;
         targetY = window.scrollY;
+        lastTime = 0;
       }
 
-      // Normalize deltaMode (lines vs pixels) and apply gentle 0.85x damping
       const delta =
         e.deltaMode === 1
           ? e.deltaY * 32
@@ -68,7 +75,7 @@ export function SmoothScroll() {
           ? e.deltaY * window.innerHeight
           : e.deltaY;
 
-      targetY = clampTarget(targetY + delta * 0.85);
+      targetY = clampTarget(targetY + delta);
 
       if (!isAnimating) {
         isAnimating = true;

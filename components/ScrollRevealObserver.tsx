@@ -47,8 +47,9 @@ export function ScrollRevealObserver() {
           const vh = window.innerHeight || 800;
           [...revealElements, ...gradientHeadings].forEach((el) => {
             const rect = el.getBoundingClientRect();
-            // If already in or above the viewport, reveal right away
-            if (rect.top < vh + 40) {
+            // Only reveal immediately if genuinely inside the visible viewport;
+            // elements below the fold wait to animate cleanly as you scroll to them.
+            if (rect.top < vh - 36 && rect.bottom > 0) {
               revealImmediately(el);
             } else {
               io?.observe(el);
@@ -67,8 +68,8 @@ export function ScrollRevealObserver() {
               });
             },
             {
-              threshold: 0.01,
-              rootMargin: "0px 0px 40px 0px",
+              threshold: 0.18,
+              rootMargin: "0px 0px -36px 0px",
             }
           );
         }
