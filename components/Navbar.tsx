@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { BRAND } from "@/lib/site-data";
 import { ChoiceLogo } from "./ChoiceLogo";
@@ -116,24 +116,49 @@ const PRODUCT_EXPLORE = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [openMenu, setOpenMenu] = useState<"company" | "products" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const logoLinkRef = useRef<HTMLAnchorElement | null>(null);
+  const ctaLinkRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      // Smooth progressive scrub from 0px to 140px like GSAP ScrollTrigger
+    let rafId = 0;
+    const applyScrollStyles = () => {
+      rafId = 0;
       const p = Math.min(Math.max(window.scrollY / 140, 0), 1);
-      setScrollProgress(p);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+      const logoScale = 1 - p * 0.45;
+      const logoOpacity = 1 - p;
+      const ctaOpacity = Math.max(1 - p * 1.35, 0);
 
-  const logoScale = 1 - scrollProgress * 0.45;
-  const logoOpacity = 1 - scrollProgress;
-  const ctaOpacity = Math.max(1 - scrollProgress * 1.35, 0);
+      const logoEl = logoLinkRef.current;
+      if (logoEl) {
+        logoEl.style.transform = `scale(${mobileOpen ? 1 : logoScale})`;
+        logoEl.style.opacity = String(mobileOpen ? 1 : logoOpacity);
+        logoEl.style.pointerEvents =
+          !mobileOpen && logoOpacity < 0.08 ? "none" : "auto";
+      }
+
+      const ctaEl = ctaLinkRef.current;
+      if (ctaEl) {
+        ctaEl.style.opacity = String(ctaOpacity);
+        ctaEl.style.transform = `scale(${1 - (1 - ctaOpacity) * 0.15})`;
+        ctaEl.style.pointerEvents = ctaOpacity < 0.08 ? "none" : "auto";
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyScrollStyles);
+      }
+    };
+
+    applyScrollStyles();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [mobileOpen]);
 
   const leftItems = openMenu === "company" ? COMPANY_LINKS : PRODUCT_MENU_ITEMS;
   const rightItems = openMenu === "company" ? COMPANY_EXPLORE : PRODUCT_EXPLORE;
@@ -150,13 +175,9 @@ export function Navbar() {
         <div className="relative flex h-14 sm:h-16 items-center justify-between">
           {/* Left Zone: Monogram-Only Logo (progressively shrinks & fades as you scroll) */}
           <Link
+            ref={logoLinkRef}
             href="/"
-            className="flex items-center text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-lg origin-left transition-[transform,opacity] duration-150 ease-out"
-            style={{
-              transform: `scale(${mobileOpen ? 1 : logoScale})`,
-              opacity: mobileOpen ? 1 : logoOpacity,
-              pointerEvents: !mobileOpen && logoOpacity < 0.08 ? "none" : "auto",
-            }}
+            className="flex items-center text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-lg origin-left will-change-[transform,opacity]"
             onClick={() => setMobileOpen(false)}
             aria-label="Choice Printers Home"
           >
@@ -251,13 +272,9 @@ export function Navbar() {
           {/* Right Zone: CTA (scrubs out smoothly on scroll) + Mobile Glass Menu Button */}
           <div className="flex items-center gap-3">
             <Link
+              ref={ctaLinkRef}
               href="/quote"
-              className="btn-cmyk-accent hidden lg:inline-flex items-center justify-center rounded-xl px-5 py-2 text-xs font-bold uppercase tracking-wider text-black transition-[transform,opacity] duration-150 ease-out"
-              style={{
-                opacity: ctaOpacity,
-                transform: `scale(${1 - (1 - ctaOpacity) * 0.15})`,
-                pointerEvents: ctaOpacity < 0.08 ? "none" : "auto",
-              }}
+              className="btn-cmyk-accent hidden lg:inline-flex items-center justify-center rounded-xl px-5 py-2 text-xs font-bold uppercase tracking-wider text-black will-change-[transform,opacity]"
             >
               Get Quote
             </Link>

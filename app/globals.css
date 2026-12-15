@@ -23,7 +23,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
 }
@@ -126,7 +125,7 @@ button {
 
 .gradient-text-animate.gradient-text-animate--play,
 .gradient-text-animate-auto {
-  animation: 1.2s ease-out 0.1s 1 normal forwards running
+  animation: 3.6s ease-in-out 0.1s 1 normal forwards running
     gradient-text-animate-sweep;
 }
 
@@ -381,6 +380,8 @@ button {
 
 /* SureBeez-inspired glossy liquid-glass floating navbar surface */
 .glass-surface {
+  transform: translateZ(0);
+  will-change: transform;
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.08) 0%,
